@@ -137,6 +137,21 @@
     .c-ust .sc-num{color:var(--teal);}
     .c-ust.active{border-color:var(--teal);box-shadow:0 4px 16px rgba(57,211,195,.25);}
 
+    .c-dsa-fork .sc-icon{background:rgba(163,113,247,.13);}
+    .c-dsa-fork .sc-icon svg,.c-dsa-fork .sc-corner svg{stroke:var(--purple);fill:none;}
+    .c-dsa-fork .sc-num{color:var(--purple);}
+    .c-dsa-fork.active{border-color:var(--purple);box-shadow:0 4px 16px rgba(163,113,247,.25);}
+
+    .c-dsa-star .sc-icon{background:rgba(227,179,65,.13);}
+    .c-dsa-star .sc-icon svg{stroke:var(--gold);fill:var(--gold);}
+    .c-dsa-star .sc-corner svg{stroke:var(--gold);fill:none;}
+    .c-dsa-star .sc-num{color:var(--gold);}
+    .c-dsa-star.active{border-color:var(--gold);box-shadow:0 4px 16px rgba(227,179,65,.25);}
+
+    .repo-label{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.1rem .4rem;border-radius:4px;margin-bottom:.25rem;}
+    .repo-label.truxify{background:rgba(76,142,247,.15);color:var(--accent);}
+    .repo-label.dsa{background:rgba(163,113,247,.15);color:var(--purple);}
+
     /* ───── TAB BAR ───── */
     .tab-bar{display:none;}
 
@@ -342,6 +357,39 @@
 
   </div><!-- /grid3 -->
 
+  <!-- Row 3: DSA_Studio -->
+  <div style="font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
+    DSA_Studio
+  </div>
+  <div class="grid3" style="margin-bottom:1.1rem;">
+
+    <div class="sc c-dsa-fork" data-tab="forks-dsa">
+      <div class="sc-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
+      </div>
+      <div class="sc-body">
+        <div class="sc-num" id="cForksDsa">0</div>
+        <div class="sc-label">DSA_Studio Forks</div>
+        <div class="sc-desc">Times DSA_Studio was forked</div>
+      </div>
+      <div class="sc-corner"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg></div>
+    </div>
+
+    <div class="sc c-dsa-star" data-tab="stars-dsa">
+      <div class="sc-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="sc-body">
+        <div class="sc-num" id="cStarsDsa">0</div>
+        <div class="sc-label">DSA_Studio Stars</div>
+        <div class="sc-desc">Stars on DSA_Studio</div>
+      </div>
+      <div class="sc-corner"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    </div>
+
+  </div><!-- /grid3 dsa -->
+
   <!-- Tab bar -->
   <div class="tab-bar">
     <button class="tab-btn active" data-tab="followers">
@@ -400,6 +448,8 @@
   <div id="p-unforks"      class="tab-panel"><div class="user-grid" id="g-unforks"><div class="loading"><span class="spinner"></span>Loading…</div></div></div>
   <div id="p-stars"        class="tab-panel"><div class="user-grid" id="g-stars"><div class="loading"><span class="spinner"></span>Loading…</div></div></div>
   <div id="p-unstars"      class="tab-panel"><div class="user-grid" id="g-unstars"><div class="loading"><span class="spinner"></span>Loading…</div></div></div>
+  <div id="p-forks-dsa"    class="tab-panel"><div class="user-grid" id="g-forks-dsa"><div class="loading"><span class="spinner"></span>Loading…</div></div></div>
+  <div id="p-stars-dsa"    class="tab-panel"><div class="user-grid" id="g-stars-dsa"><div class="loading"><span class="spinner"></span>Loading…</div></div></div>
 
 </main>
 
@@ -407,9 +457,12 @@
 <footer>
   <div class="fi">
     <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-    Tracking repository:
+    Tracking:
     <span class="gh-dot"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
-    <a href="https://github.com/KanishJebaMathewM/Truxify" target="_blank" rel="noopener">KanishJebaMathewM/Truxify</a>
+    <a href="https://github.com/KanishJebaMathewM/Truxify" target="_blank" rel="noopener">Truxify</a>
+    &amp;
+    <span class="gh-dot"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+    <a href="https://github.com/KanishJebaMathewM/DSA_Studio" target="_blank" rel="noopener">DSA_Studio</a>
   </div>
   <span class="fsep">·</span>
   <div class="fi">
@@ -567,7 +620,7 @@ document.getElementById('searchBox').addEventListener('input', e => filterCards(
 
 /* ── init ── */
 async function init() {
-  const [snap, followers, following, unfollowers, forks, unforks, stars, unstars] = await Promise.all([
+  const [snap, followers, following, unfollowers, forks, unforks, stars, unstars, forksDsa, starsDsa] = await Promise.all([
     fetchJSON('snapshot.json'),
     fetchJSON('followers.json'),
     fetchJSON('following.json'),
@@ -576,15 +629,19 @@ async function init() {
     fetchJSON('unforks.json'),
     fetchJSON('stars.json'),
     fetchJSON('unstars.json'),
+    fetchJSON('forks_dsa.json'),
+    fetchJSON('stars_dsa.json'),
   ]);
 
   if (snap) {
-    document.getElementById('cFollowers').textContent = snap.followers_count ?? 0;
-    document.getElementById('cFollowing').textContent = snap.following_count ?? 0;
-    document.getElementById('cForks').textContent     = snap.forks_count     ?? 0;
-    document.getElementById('cStars').textContent     = snap.stars_count     ?? 0;
+    document.getElementById('cFollowers').textContent  = snap.followers_count  ?? 0;
+    document.getElementById('cFollowing').textContent  = snap.following_count  ?? 0;
+    document.getElementById('cForks').textContent      = snap.forks_count      ?? 0;
+    document.getElementById('cStars').textContent      = snap.stars_count      ?? 0;
+    document.getElementById('cForksDsa').textContent   = snap.forks_dsa_count  ?? 0;
+    document.getElementById('cStarsDsa').textContent   = snap.stars_dsa_count  ?? 0;
     const t = fmtAgo(snap.last_updated);
-    document.getElementById('navUpdated').textContent   = t;
+    document.getElementById('navUpdated').textContent    = t;
     document.getElementById('footerUpdated').textContent = t;
   }
 
@@ -615,6 +672,20 @@ async function init() {
   }
   render('g-stars',   starsData, {badge:'Starred',cls:'b-star', emptyTitle:'No stars yet', emptyText:'Your repository has no stargazers yet.'});
   render('g-unstars', unstars,   {badge:'Unstarred',cls:'b-ust',reverse:true, emptyTitle:'No unstars detected', emptyText:'No one has removed their star yet.'});
+
+  // DSA_Studio forks
+  render('g-forks-dsa', forksDsa, {badge:'Fork',cls:'b-fork', emptyTitle:'No DSA_Studio forks yet', emptyText:'DSA_Studio has not been forked yet. Data populates on the next workflow run.'});
+
+  // DSA_Studio stars — fallback to snapshot usernames if stars_dsa.json is empty
+  let starsDsaData = starsDsa;
+  if ((!starsDsaData || !starsDsaData.length) && snap && snap.stars_dsa && snap.stars_dsa.length) {
+    starsDsaData = snap.stars_dsa.map(username => ({
+      username,
+      avatar_url: `https://github.com/${username}.png?size=80`,
+      html_url:   `https://github.com/${username}`,
+    }));
+  }
+  render('g-stars-dsa', starsDsaData, {badge:'Starred',cls:'b-star', emptyTitle:'No DSA_Studio stars yet', emptyText:'DSA_Studio has no stargazers yet. Data populates on the next workflow run.'});
 }
 
 /* ── SYNC BUTTON ── */
