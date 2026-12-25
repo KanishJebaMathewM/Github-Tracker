@@ -7,185 +7,412 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230d1117'/%3E%3Cpath fill='white' d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #0d1117; --surface: #161b22; --surface2: #1c2129; --border: #30363d;
-      --text: #e6edf3; --muted: #8b949e; --accent: #4c8ef7; --accent-h: #6aa0ff;
-      --green: #3fb950; --red: #f85149; --orange: #f0883e;
-      --purple: #a371f7; --pink: #f778ba; --gold: #e3b341; --teal: #39d3c3;
+      --bg: #0a0d12;
+      --surface: #0d1117;
+      --surface2: #161b22;
+      --border: #21262d;
+      --border2: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --green: #3fb950;
+      --blue: #4c8ef7;
+      --blue-h: #6aa0ff;
+      --purple: #a371f7;
+      --gold: #e3b341;
+      --orange: #f0883e;
+      --teal: #39d3c3;
+      --pink: #f778ba;
+      --red: #f85149;
     }
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
 
-    /* NAV */
-    .nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
-    .nav-left{display:flex;align-items:center;gap:.8rem;}
-    .gh-logo{width:34px;height:34px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .gh-logo svg{width:20px;height:20px;fill:#0d1117;}
-    .nav-title h1{font-size:1.1rem;font-weight:700;line-height:1.2;}
-    .nav-title h1 span{color:var(--accent);}
-    .nav-title p{font-size:.72rem;color:var(--muted);}
-    .nav-right{display:flex;align-items:center;gap:1.1rem;}
-    .upd-pill{display:flex;align-items:center;gap:.45rem;}
-    .upd-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);flex-shrink:0;position:relative;}
-    .upd-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--green);opacity:0;animation:dot-ring 2s ease-out infinite;}
-    @keyframes dot-ring{0%{opacity:.7;transform:scale(1);}70%{opacity:0;transform:scale(2.4);}100%{opacity:0;}}
-    .pill-text{display:flex;flex-direction:column;}
-    .pill-text .l1{font-size:.78rem;font-weight:600;}
-    .pill-text .l2{font-size:.68rem;color:var(--muted);}
-    .btn-sync{display:flex;align-items:center;gap:.4rem;background:var(--accent);color:#fff;border:none;border-radius:7px;padding:.48rem 1rem;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s,transform .1s;}
-    .btn-sync:hover{background:var(--accent-h);}
-    .btn-sync:active{transform:scale(.97);}
-    .btn-sync svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+    *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-    /* MAIN */
-    .main{flex:1;padding:1.4rem 1.5rem 2rem;max-width:1200px;margin:0 auto;width:100%;}
+    /* ─── NAV ─── */
+    .nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left { display:flex; align-items:center; gap:.8rem; }
+    .gh-logo {
+      width: 34px; height: 34px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .gh-logo svg { width:20px; height:20px; fill:#0d1117; }
+    .nav-title h1 { font-size:1.1rem; font-weight:700; line-height:1.2; }
+    .nav-title h1 span { color: var(--blue); }
+    .nav-title p { font-size:.72rem; color: var(--muted); }
+    .nav-right { display:flex; align-items:center; gap:1.1rem; }
+    .upd-pill { display:flex; align-items:center; gap:.45rem; }
+    .upd-dot {
+      width:8px; height:8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 5px var(--green);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .upd-dot::after {
+      content:'';
+      position:absolute; inset:-3px;
+      border-radius:50%;
+      border: 2px solid var(--green);
+      opacity:0;
+      animation: dot-ring 2s ease-out infinite;
+    }
+    @keyframes dot-ring {
+      0%   { opacity:.7; transform:scale(1); }
+      70%  { opacity:0;  transform:scale(2.4); }
+      100% { opacity:0; }
+    }
+    .pill-text { display:flex; flex-direction:column; }
+    .pill-text .l1 { font-size:.78rem; font-weight:600; }
+    .pill-text .l2 { font-size:.68rem; color:var(--muted); }
+    .btn-sync {
+      display:flex; align-items:center; gap:.4rem;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: .48rem 1rem;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .1s;
+    }
+    .btn-sync:hover  { background: var(--blue-h); }
+    .btn-sync:active { transform: scale(.97); }
+    .btn-sync svg { width:14px; height:14px; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 
-    /* REPO SECTION */
-    .repo-section{margin-bottom:2rem;}
-    .section-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;padding-left:.75rem;border-left:3px solid var(--border);}
-    .section-header.truxify-accent{border-left-color:var(--accent);}
-    .section-header.dsa-accent{border-left-color:var(--purple);}
-    .section-header.account-accent{border-left-color:var(--green);}
-    .section-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .section-icon svg{width:18px;height:18px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-    .truxify-accent .section-icon{background:rgba(76,142,247,.15);}
-    .truxify-accent .section-icon svg{stroke:var(--accent);}
-    .dsa-accent .section-icon{background:rgba(163,113,247,.15);}
-    .dsa-accent .section-icon svg{stroke:var(--purple);}
-    .account-accent .section-icon{background:rgba(63,185,80,.15);}
-    .account-accent .section-icon svg{stroke:var(--green);}
-    .section-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.4rem;}
-    .section-title a{color:inherit;text-decoration:none;}
-    .section-title a:hover{text-decoration:underline;color:var(--accent);}
-    .section-subtitle{font-size:.72rem;color:var(--muted);margin-top:.1rem;}
+    /* ─── HERO STRIP ─── */
+    .hero-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-left: 0.75rem;
+    }
+    .hero-group.hg-account { border-left: 3px solid var(--green); }
+    .hero-group.hg-dsa     { border-left: 3px solid var(--purple); }
+    .hero-group.hg-truxify { border-left: 3px solid var(--blue); }
+    .hero-group-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-chips {
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+    }
+    .hero-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+      text-align: center;
+      min-width: 48px;
+    }
+    .hero-chip:hover { background: var(--surface2); }
+    .hero-chip.chip-active { background: var(--surface2); }
+    .hc-num {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .hc-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
 
-    /* CARDS GRID */
-    .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;}
+    /* ─── MAIN ─── */
+    .main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.4rem 1.5rem 2rem;
+      width: 100%;
+    }
 
-    /* STAT CARD */
-    .sc{background:var(--surface);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .15s;}
-    .sc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.35);}
-    .sc.active{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.35);}
-    .sc-stripe{height:4px;border-radius:10px 10px 0 0;flex-shrink:0;}
-    .sc-inner{display:flex;align-items:flex-start;gap:.7rem;padding:.85rem .95rem .8rem;flex:1;}
-    .sc-icon{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .sc-icon svg{width:18px;height:18px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-    .sc-body{flex:1;min-width:0;}
-    .sc-num{font-size:1.5rem;font-weight:700;line-height:1;margin-bottom:.18rem;}
-    .sc-label{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem;}
-    .sc-desc{font-size:.65rem;color:var(--muted);line-height:1.35;}
+    /* ─── CATEGORY GRID (3-column) ─── */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
 
-    /* card colour variants */
-    .c-fork .sc-stripe{background:var(--purple);}
-    .c-fork .sc-icon{background:rgba(163,113,247,.13);}
-    .c-fork .sc-icon svg{stroke:var(--purple);}
-    .c-fork .sc-num{color:var(--purple);}
-    .c-fork:hover,.c-fork.active{border-color:var(--purple);box-shadow:0 4px 16px rgba(163,113,247,.25);}
+    /* ─── CATEGORY CARD ─── */
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-glow-bar { height: 3px; }
+    .cat-account .card-glow-bar { background: var(--green); }
+    .cat-dsa     .card-glow-bar { background: var(--purple); }
+    .cat-truxify .card-glow-bar { background: var(--blue); }
 
-    .c-star .sc-stripe{background:var(--gold);}
-    .c-star .sc-icon{background:rgba(227,179,65,.13);}
-    .c-star .sc-icon svg{stroke:var(--gold);fill:var(--gold);}
-    .c-star .sc-num{color:var(--gold);}
-    .c-star:hover,.c-star.active{border-color:var(--gold);box-shadow:0 4px 16px rgba(227,179,65,.25);}
+    .card-header {
+      padding: 1rem 1rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .card-header-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cat-account .card-header-icon { background: rgba(63,185,80,.15); }
+    .cat-account .card-header-icon svg { stroke: var(--green); }
+    .cat-dsa     .card-header-icon { background: rgba(163,113,247,.15); }
+    .cat-dsa     .card-header-icon svg { stroke: var(--purple); }
+    .cat-truxify .card-header-icon { background: rgba(76,142,247,.15); }
+    .cat-truxify .card-header-icon svg { stroke: var(--blue); }
+    .card-header-icon svg { width:16px; height:16px; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .card-header-text { flex:1; min-width:0; }
+    .card-header-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .card-header-title a { color:inherit; text-decoration:none; }
+    .card-header-title a:hover { color: var(--blue); text-decoration: underline; }
+    .card-header-sub { font-size: 0.68rem; color: var(--muted); margin-top: 0.1rem; }
 
-    .c-ufk .sc-stripe{background:var(--orange);}
-    .c-ufk .sc-icon{background:rgba(240,136,62,.13);}
-    .c-ufk .sc-icon svg{stroke:var(--orange);}
-    .c-ufk .sc-num{color:var(--orange);}
-    .c-ufk:hover,.c-ufk.active{border-color:var(--orange);box-shadow:0 4px 16px rgba(240,136,62,.25);}
+    /* ─── STAT ROWS ─── */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1rem;
+      width: 100%;
+      background: none;
+      border: none;
+      border-left: 3px solid transparent;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+    .stat-row:hover { background: var(--surface2); }
+    .stat-row.active { background: var(--surface2); }
+    .cat-account .stat-row.active { border-left-color: var(--green); }
+    .cat-dsa     .stat-row.active { border-left-color: var(--purple); }
+    .cat-truxify .stat-row.active { border-left-color: var(--blue); }
 
-    .c-ust .sc-stripe{background:var(--teal);}
-    .c-ust .sc-icon{background:rgba(57,211,195,.13);}
-    .c-ust .sc-icon svg{stroke:var(--teal);}
-    .c-ust .sc-num{color:var(--teal);}
-    .c-ust:hover,.c-ust.active{border-color:var(--teal);box-shadow:0 4px 16px rgba(57,211,195,.25);}
+    .sr-icon {
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      display: flex; align-items:center; justify-content:center;
+    }
+    .sr-icon svg { width:16px; height:16px; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .sr-label { flex:1; font-size:0.8rem; color: var(--text); }
+    .sr-count { font-size:1.2rem; font-weight:700; min-width:48px; text-align:right; }
+    .sr-chevron { color: var(--muted); flex-shrink:0; }
+    .sr-chevron svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
-    .c-fol .sc-stripe{background:var(--green);}
-    .c-fol .sc-icon{background:rgba(63,185,80,.13);}
-    .c-fol .sc-icon svg{stroke:var(--green);}
-    .c-fol .sc-num{color:var(--green);}
-    .c-fol:hover,.c-fol.active{border-color:var(--green);box-shadow:0 4px 16px rgba(63,185,80,.25);}
+    /* Stat row color variants */
+    .sr-green  .sr-count { color: var(--green);  }
+    .sr-green  .sr-icon svg { stroke: var(--green); }
+    .sr-blue   .sr-count { color: var(--blue);   }
+    .sr-blue   .sr-icon svg { stroke: var(--blue); }
+    .sr-pink   .sr-count { color: var(--pink);   }
+    .sr-pink   .sr-icon svg { stroke: var(--pink); }
+    .sr-red    .sr-count { color: var(--red);    }
+    .sr-red    .sr-icon svg { stroke: var(--red); }
+    .sr-purple .sr-count { color: var(--purple); }
+    .sr-purple .sr-icon svg { stroke: var(--purple); }
+    .sr-gold   .sr-count { color: var(--gold);   }
+    .sr-gold   .sr-icon svg { stroke: var(--gold); fill: var(--gold); }
+    .sr-orange .sr-count { color: var(--orange); }
+    .sr-orange .sr-icon svg { stroke: var(--orange); }
+    .sr-teal   .sr-count { color: var(--teal);   }
+    .sr-teal   .sr-icon svg { stroke: var(--teal); }
 
-    .c-ing .sc-stripe{background:var(--accent);}
-    .c-ing .sc-icon{background:rgba(76,142,247,.13);}
-    .c-ing .sc-icon svg{stroke:var(--accent);}
-    .c-ing .sc-num{color:var(--accent);}
-    .c-ing:hover,.c-ing.active{border-color:var(--accent);box-shadow:0 4px 16px rgba(76,142,247,.25);}
+    /* ─── DETAIL PANEL ─── */
+    #detail-panel { max-height:0; overflow:hidden; transition: max-height 0.35s ease; }
+    #detail-panel.open { max-height:2000px; }
+    .detail-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 1.1rem;
+      overflow: hidden;
+    }
+    .detail-header {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .dh-icon {
+      width:28px; height:28px;
+      border-radius: 6px;
+      display: flex; align-items:center; justify-content:center;
+      flex-shrink: 0;
+    }
+    .dh-icon svg { width:15px; height:15px; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .dh-title { flex:1; font-size:.9rem; font-weight:700; }
+    .dh-count {
+      font-size:.75rem; color:var(--muted);
+      background: var(--border2);
+      padding:.2rem .55rem;
+      border-radius:999px;
+    }
+    .btn-close {
+      background:none; border:none;
+      color:var(--muted);
+      font-size:.8rem;
+      cursor:pointer;
+      padding:.3rem .6rem;
+      border-radius:5px;
+      transition:background .15s, color .15s;
+      display:flex; align-items:center; gap:.3rem;
+      font-family:inherit;
+    }
+    .btn-close:hover { background:var(--border2); color:var(--text); }
+    .btn-close svg { width:13px; height:13px; stroke:currentColor; stroke-width:2; stroke-linecap:round; fill:none; }
+    .detail-search { padding:.75rem 1rem; border-bottom:1px solid var(--border); }
+    .search-wrap { position:relative; }
+    .search-wrap svg {
+      position:absolute; left:.75rem; top:50%; transform:translateY(-50%);
+      width:14px; height:14px;
+      stroke:var(--muted); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+      pointer-events:none;
+    }
+    .search-in {
+      width:100%;
+      padding:.55rem 1rem .55rem 2.2rem;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius:7px;
+      color: var(--text);
+      font-size:.85rem;
+      outline:none;
+      transition: border-color .2s;
+      font-family:inherit;
+    }
+    .search-in:focus { border-color: var(--blue); }
+    .search-in::placeholder { color:var(--muted); }
+    .detail-body { padding:1rem; }
 
-    .c-nfb .sc-stripe{background:var(--pink);}
-    .c-nfb .sc-icon{background:rgba(247,120,186,.13);}
-    .c-nfb .sc-icon svg{stroke:var(--pink);}
-    .c-nfb .sc-num{color:var(--pink);}
-    .c-nfb:hover,.c-nfb.active{border-color:var(--pink);box-shadow:0 4px 16px rgba(247,120,186,.25);}
+    /* ─── USER GRID ─── */
+    .user-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.7rem; }
+    .utile {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: .8rem .7rem;
+      display: flex; flex-direction:column; align-items:center;
+      text-align:center;
+      text-decoration:none;
+      color: var(--text);
+      gap:.45rem;
+      transition: border-color .15s, background .15s, transform .15s;
+      cursor: pointer;
+    }
+    .utile:hover { border-color:var(--blue); background:var(--surface); transform:translateY(-1px); }
+    .utile .avatar { width:48px; height:48px; border-radius:50%; border:2px solid var(--border); object-fit:cover; flex-shrink:0; }
+    .utile .letter-av { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:700; color:#fff; flex-shrink:0; }
+    .utile .uname { font-size:.78rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    .utile .udate { font-size:.65rem; color:var(--muted); }
+    .utile .ubadge { font-size:.62rem; padding:.12rem .45rem; border-radius:999px; font-weight:600; }
+    .b-fork { background:rgba(163,113,247,.18); color:var(--purple); }
+    .b-star { background:rgba(227,179,65,.18);  color:var(--gold); }
+    .b-ufk  { background:rgba(240,136,62,.18);  color:var(--orange); }
+    .b-ust  { background:rgba(57,211,195,.18);  color:var(--teal); }
+    .b-fol  { background:rgba(63,185,80,.18);   color:var(--green); }
+    .b-ing  { background:rgba(76,142,247,.18);  color:var(--blue); }
+    .b-nfb  { background:rgba(247,120,186,.18); color:var(--pink); }
+    .b-ufl  { background:rgba(248,81,73,.18);   color:var(--red); }
 
-    .c-ufl .sc-stripe{background:var(--red);}
-    .c-ufl .sc-icon{background:rgba(248,81,73,.13);}
-    .c-ufl .sc-icon svg{stroke:var(--red);}
-    .c-ufl .sc-num{color:var(--red);}
-    .c-ufl:hover,.c-ufl.active{border-color:var(--red);box-shadow:0 4px 16px rgba(248,81,73,.25);}
+    /* ─── EMPTY / LOADING ─── */
+    .empty-state {
+      grid-column:1/-1;
+      display:flex; flex-direction:column; align-items:center;
+      padding:2.5rem 1rem 3rem;
+      color:var(--muted);
+      text-align:center;
+    }
+    .empty-state img { width:min(240px,55%); height:auto; margin-bottom:1rem; opacity:.6; }
+    .empty-state h3 { font-size:.95rem; font-weight:600; color:var(--text); margin-bottom:.3rem; }
+    .empty-state p { font-size:.78rem; max-width:280px; line-height:1.5; }
+    .loading-state { grid-column:1/-1; text-align:center; padding:2.5rem; color:var(--muted); font-size:.85rem; }
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid var(--border2); border-top-color:var(--blue); border-radius:50%; animation:spin .75s linear infinite; margin-right:.4rem; vertical-align:middle; }
+    @keyframes spin { to { transform:rotate(360deg); } }
 
-    /* DETAIL PANEL */
-    #detail-panel{max-height:0;overflow:hidden;transition:max-height .35s ease;}
-    #detail-panel.open{max-height:2000px;}
-    .detail-inner{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-top:1.1rem;overflow:hidden;}
-    .detail-header{display:flex;align-items:center;gap:.6rem;padding:.85rem 1rem;border-bottom:1px solid var(--border);background:var(--surface2);}
-    .dh-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-    .dh-icon svg{width:15px;height:15px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
-    .dh-title{flex:1;font-size:.9rem;font-weight:700;}
-    .dh-count{font-size:.75rem;color:var(--muted);background:var(--border);padding:.2rem .55rem;border-radius:999px;}
-    .btn-close{background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:.3rem .6rem;border-radius:5px;transition:background .15s,color .15s;display:flex;align-items:center;gap:.3rem;}
-    .btn-close:hover{background:var(--border);color:var(--text);}
-    .btn-close svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none;}
-    .detail-search{padding:.75rem 1rem;border-bottom:1px solid var(--border);}
-    .search-wrap{position:relative;}
-    .search-wrap svg{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
-    .search-in{width:100%;padding:.55rem 1rem .55rem 2.2rem;background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:.85rem;outline:none;transition:border-color .2s;}
-    .search-in:focus{border-color:var(--accent);}
-    .search-in::placeholder{color:var(--muted);}
-    .detail-body{padding:1rem;}
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: .7rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: .72rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    footer a { color:var(--blue); text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    .fsep { color:var(--border2); }
+    .fgroup { display:flex; align-items:center; gap:.4rem; }
 
-    /* USER GRID */
-    .user-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;}
-    .utile{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:.8rem .7rem;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--text);gap:.45rem;transition:border-color .15s,background .15s,transform .15s;cursor:pointer;}
-    .utile:hover{border-color:var(--accent);background:var(--surface);transform:translateY(-1px);}
-    .utile .avatar{width:48px;height:48px;border-radius:50%;border:2px solid var(--border);object-fit:cover;flex-shrink:0;}
-    .utile .letter-av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:#fff;flex-shrink:0;}
-    .utile .uname{font-size:.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
-    .utile .udate{font-size:.65rem;color:var(--muted);}
-    .utile .ubadge{font-size:.62rem;padding:.12rem .45rem;border-radius:999px;font-weight:600;}
-    .b-fork{background:rgba(163,113,247,.18);color:var(--purple);}
-    .b-star{background:rgba(227,179,65,.18);color:var(--gold);}
-    .b-ufk{background:rgba(240,136,62,.18);color:var(--orange);}
-    .b-ust{background:rgba(57,211,195,.18);color:var(--teal);}
-    .b-fol{background:rgba(63,185,80,.18);color:var(--green);}
-    .b-ing{background:rgba(76,142,247,.18);color:var(--accent);}
-    .b-nfb{background:rgba(247,120,186,.18);color:var(--pink);}
-    .b-ufl{background:rgba(248,81,73,.18);color:var(--red);}
-
-    /* EMPTY / LOADING */
-    .empty-state{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;padding:2.5rem 1rem 3rem;color:var(--muted);text-align:center;}
-    .empty-state img{width:min(240px,55%);height:auto;margin-bottom:1rem;opacity:.6;}
-    .empty-state h3{font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:.3rem;}
-    .empty-state p{font-size:.78rem;max-width:280px;line-height:1.5;}
-    .loading-state{grid-column:1/-1;text-align:center;padding:2.5rem;color:var(--muted);font-size:.85rem;}
-    .spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite;margin-right:.4rem;vertical-align:middle;}
-    @keyframes spin{to{transform:rotate(360deg);}}
-
-    /* FOOTER */
-    footer{background:var(--bg);border-top:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;font-size:.72rem;color:var(--muted);flex-wrap:wrap;}
-    footer a{color:var(--accent);text-decoration:none;}
-    footer a:hover{text-decoration:underline;}
-    .fsep{color:var(--border);}
-    .fgroup{display:flex;align-items:center;gap:.4rem;}
-
-    /* RESPONSIVE */
-    @media(max-width:1023px){.cards-grid{grid-template-columns:repeat(2,1fr);}}
-    @media(max-width:599px){
-      .main{padding:1rem 1rem 1.5rem;}
-      .nav{padding:0 1rem;}
-      .nav-title p{display:none;}
-      .upd-pill .pill-text{display:none;}
-      .cards-grid{grid-template-columns:1fr;}
-      .user-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1023px) {
+      .category-grid { grid-template-columns: 1fr; }
+      .hero-strip { flex-direction: column; gap: 0.75rem; }
+    }
+    @media (max-width: 599px) {
+      .hero-strip { overflow-x: auto; flex-direction: row; flex-wrap: nowrap; }
+      .nav-title p { display: none; }
+      .upd-pill .pill-text { display: none; }
+      .user-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
     }
   </style>
 </head>
@@ -217,71 +444,257 @@
   </div>
 </nav>
 
+<!-- HERO STRIP -->
+<div class="hero-strip">
+
+  <!-- Group 1: Account -->
+  <div class="hero-group hg-account">
+    <div class="hero-group-label">Account</div>
+    <div class="hero-chips">
+      <button class="hero-chip" data-panel="account-followers">
+        <span class="hc-num" id="hc-account-followers" style="color:var(--green)">—</span>
+        <span class="hc-label">Followers</span>
+      </button>
+      <button class="hero-chip" data-panel="account-following">
+        <span class="hc-num" id="hc-account-following" style="color:var(--blue)">—</span>
+        <span class="hc-label">Following</span>
+      </button>
+      <button class="hero-chip" data-panel="account-nfb">
+        <span class="hc-num" id="hc-account-nfb" style="color:var(--pink)">—</span>
+        <span class="hc-label">NFB</span>
+      </button>
+      <button class="hero-chip" data-panel="account-unfollowers">
+        <span class="hc-num" id="hc-account-unfollowers" style="color:var(--red)">—</span>
+        <span class="hc-label">Unfollow</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Group 2: DSA_Studio -->
+  <div class="hero-group hg-dsa">
+    <div class="hero-group-label">DSA_Studio ⭐</div>
+    <div class="hero-chips">
+      <button class="hero-chip" data-panel="dsa-forks">
+        <span class="hc-num" id="hc-dsa-forks" style="color:var(--purple)">—</span>
+        <span class="hc-label">Forks</span>
+      </button>
+      <button class="hero-chip" data-panel="dsa-stars">
+        <span class="hc-num" id="hc-dsa-stars" style="color:var(--gold)">—</span>
+        <span class="hc-label">Stars</span>
+      </button>
+      <button class="hero-chip" data-panel="dsa-unforks">
+        <span class="hc-num" id="hc-dsa-unforks" style="color:var(--orange)">—</span>
+        <span class="hc-label">Unforks</span>
+      </button>
+      <button class="hero-chip" data-panel="dsa-unstars">
+        <span class="hc-num" id="hc-dsa-unstars" style="color:var(--teal)">—</span>
+        <span class="hc-label">Unstars</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Group 3: Truxify -->
+  <div class="hero-group hg-truxify">
+    <div class="hero-group-label">Truxify ⭐</div>
+    <div class="hero-chips">
+      <button class="hero-chip" data-panel="truxify-forks">
+        <span class="hc-num" id="hc-truxify-forks" style="color:var(--purple)">—</span>
+        <span class="hc-label">Forks</span>
+      </button>
+      <button class="hero-chip" data-panel="truxify-stars">
+        <span class="hc-num" id="hc-truxify-stars" style="color:var(--gold)">—</span>
+        <span class="hc-label">Stars</span>
+      </button>
+      <button class="hero-chip" data-panel="truxify-unforks">
+        <span class="hc-num" id="hc-truxify-unforks" style="color:var(--orange)">—</span>
+        <span class="hc-label">Unforks</span>
+      </button>
+      <button class="hero-chip" data-panel="truxify-unstars">
+        <span class="hc-num" id="hc-truxify-unstars" style="color:var(--teal)">—</span>
+        <span class="hc-label">Unstars</span>
+      </button>
+    </div>
+  </div>
+
+</div><!-- /hero-strip -->
+
 <!-- MAIN -->
 <main class="main">
 
-  <!-- TRUXIFY -->
-  <section class="repo-section" id="section-truxify">
-    <div class="section-header truxify-accent">
-      <div class="section-icon">
-        <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
-      </div>
-      <div>
-        <div class="section-title">
-          <a href="https://github.com/KanishJebaMathewM/Truxify" target="_blank" rel="noopener">Truxify</a>
-        </div>
-        <div class="section-subtitle">KanishJebaMathewM/Truxify &mdash; Public Repository</div>
-      </div>
-    </div>
-    <div class="cards-grid">
-      <div class="sc c-fork" data-panel="truxify-forks">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-truxify-forks">331</div>
-            <div class="sc-label">Forks</div>
-            <div class="sc-desc">Times Truxify was forked</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-star" data-panel="truxify-stars">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-truxify-stars">85</div>
-            <div class="sc-label">Stars</div>
-            <div class="sc-desc">Stars on Truxify</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-ufk" data-panel="truxify-unforks">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="16" y1="9" x2="20" y2="13"/><line x1="20" y1="9" x2="16" y2="13"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-truxify-unforks">0</div>
-            <div class="sc-label">Unforks</div>
-            <div class="sc-desc">Users who removed their fork</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-ust" data-panel="truxify-unstars">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-truxify-unstars">0</div>
-            <div class="sc-label">Unstars</div>
-            <div class="sc-desc">Users who removed their star</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- 3-column category grid -->
+  <div class="category-grid">
 
-  <!-- DETAIL PANEL (shared, repositioned by JS) -->
+    <!-- ── ACCOUNT CARD ── -->
+    <div class="cat-card cat-account">
+      <div class="card-glow-bar"></div>
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="card-header-text">
+          <div class="card-header-title">
+            <a href="https://github.com/KanishJebaMathewM" target="_blank" rel="noopener">@KanishJebaMathewM</a>
+          </div>
+          <div class="card-header-sub">GitHub Account</div>
+        </div>
+      </div>
+
+      <!-- Followers -->
+      <button class="stat-row sr-green" data-panel="account-followers">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span class="sr-label">Followers</span>
+        <span class="sr-count" id="cnt-account-followers">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Following -->
+      <button class="stat-row sr-blue" data-panel="account-following">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span class="sr-label">Following</span>
+        <span class="sr-count" id="cnt-account-following">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Don't Follow Back -->
+      <button class="stat-row sr-pink" data-panel="account-nfb">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+        </span>
+        <span class="sr-label">Don't Follow Back</span>
+        <span class="sr-count" id="cnt-account-nfb">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Unfollowers -->
+      <button class="stat-row sr-red" data-panel="account-unfollowers">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="11" x2="22" y2="11"/></svg>
+        </span>
+        <span class="sr-label">Unfollowers</span>
+        <span class="sr-count" id="cnt-account-unfollowers">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+    </div><!-- /cat-account -->
+
+    <!-- ── DSA_STUDIO CARD ── -->
+    <div class="cat-card cat-dsa">
+      <div class="card-glow-bar"></div>
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
+        </div>
+        <div class="card-header-text">
+          <div class="card-header-title">
+            <a href="https://github.com/KanishJebaMathewM/DSA_Studio" target="_blank" rel="noopener">DSA_Studio</a>
+          </div>
+          <div class="card-header-sub">KanishJebaMathewM/DSA_Studio</div>
+        </div>
+      </div>
+
+      <!-- Forks -->
+      <button class="stat-row sr-purple" data-panel="dsa-forks">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
+        </span>
+        <span class="sr-label">Forks</span>
+        <span class="sr-count" id="cnt-dsa-forks">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Stars -->
+      <button class="stat-row sr-gold" data-panel="dsa-stars">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <span class="sr-label">Stars</span>
+        <span class="sr-count" id="cnt-dsa-stars">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Unforks -->
+      <button class="stat-row sr-orange" data-panel="dsa-unforks">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="16" y1="9" x2="20" y2="13"/><line x1="20" y1="9" x2="16" y2="13"/></svg>
+        </span>
+        <span class="sr-label">Unforks</span>
+        <span class="sr-count" id="cnt-dsa-unforks">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Unstars -->
+      <button class="stat-row sr-teal" data-panel="dsa-unstars">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        </span>
+        <span class="sr-label">Unstars</span>
+        <span class="sr-count" id="cnt-dsa-unstars">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+    </div><!-- /cat-dsa -->
+
+    <!-- ── TRUXIFY CARD ── -->
+    <div class="cat-card cat-truxify">
+      <div class="card-glow-bar"></div>
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
+        </div>
+        <div class="card-header-text">
+          <div class="card-header-title">
+            <a href="https://github.com/KanishJebaMathewM/Truxify" target="_blank" rel="noopener">Truxify</a>
+          </div>
+          <div class="card-header-sub">KanishJebaMathewM/Truxify</div>
+        </div>
+      </div>
+
+      <!-- Forks -->
+      <button class="stat-row sr-purple" data-panel="truxify-forks">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
+        </span>
+        <span class="sr-label">Forks</span>
+        <span class="sr-count" id="cnt-truxify-forks">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Stars -->
+      <button class="stat-row sr-gold" data-panel="truxify-stars">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <span class="sr-label">Stars</span>
+        <span class="sr-count" id="cnt-truxify-stars">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Unforks -->
+      <button class="stat-row sr-orange" data-panel="truxify-unforks">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="16" y1="9" x2="20" y2="13"/><line x1="20" y1="9" x2="16" y2="13"/></svg>
+        </span>
+        <span class="sr-label">Unforks</span>
+        <span class="sr-count" id="cnt-truxify-unforks">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+
+      <!-- Unstars -->
+      <button class="stat-row sr-teal" data-panel="truxify-unstars">
+        <span class="sr-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        </span>
+        <span class="sr-label">Unstars</span>
+        <span class="sr-count" id="cnt-truxify-unstars">—</span>
+        <span class="sr-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </button>
+    </div><!-- /cat-truxify -->
+
+  </div><!-- /category-grid -->
+
+  <!-- DETAIL PANEL (static sibling of category-grid) -->
   <div id="detail-panel">
     <div class="detail-inner">
       <div class="detail-header">
@@ -307,128 +720,6 @@
     </div>
   </div>
 
-  <!-- DSA_Studio -->
-  <section class="repo-section" id="section-dsa" style="margin-top:2rem;">
-    <div class="section-header dsa-accent">
-      <div class="section-icon">
-        <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg>
-      </div>
-      <div>
-        <div class="section-title">
-          <a href="https://github.com/KanishJebaMathewM/DSA_Studio" target="_blank" rel="noopener">DSA_Studio</a>
-        </div>
-        <div class="section-subtitle">KanishJebaMathewM/DSA_Studio &mdash; Public Repository</div>
-      </div>
-    </div>
-    <div class="cards-grid">
-      <div class="sc c-fork" data-panel="dsa-forks">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="18" y1="9" x2="18" y2="15"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-dsa-forks">52</div>
-            <div class="sc-label">Forks</div>
-            <div class="sc-desc">Times DSA_Studio was forked</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-star" data-panel="dsa-stars">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-dsa-stars">42</div>
-            <div class="sc-label">Stars</div>
-            <div class="sc-desc">Stars on DSA_Studio</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-ufk" data-panel="dsa-unforks">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h4.5"/><line x1="16" y1="9" x2="20" y2="13"/><line x1="20" y1="9" x2="16" y2="13"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-dsa-unforks">0</div>
-            <div class="sc-label">Unforks</div>
-            <div class="sc-desc">Users who removed their fork</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-ust" data-panel="dsa-unstars">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-dsa-unstars">0</div>
-            <div class="sc-label">Unstars</div>
-            <div class="sc-desc">Users who removed their star</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACCOUNT -->
-  <section class="repo-section" id="section-account" style="margin-top:2rem;">
-    <div class="section-header account-accent">
-      <div class="section-icon">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </div>
-      <div>
-        <div class="section-title">
-          <a href="https://github.com/KanishJebaMathewM" target="_blank" rel="noopener">Account</a>
-        </div>
-        <div class="section-subtitle">@KanishJebaMathewM &mdash; GitHub Account</div>
-      </div>
-    </div>
-    <div class="cards-grid">
-      <div class="sc c-fol" data-panel="account-followers">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-account-followers">86</div>
-            <div class="sc-label">Followers</div>
-            <div class="sc-desc">People who follow you</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-ing" data-panel="account-following">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-account-following">40</div>
-            <div class="sc-label">Following</div>
-            <div class="sc-desc">People you follow</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-nfb" data-panel="account-nfb">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-account-nfb">0</div>
-            <div class="sc-label">Don't Follow Back</div>
-            <div class="sc-desc">You follow, they don't follow back</div>
-          </div>
-        </div>
-      </div>
-      <div class="sc c-ufl" data-panel="account-unfollowers">
-        <div class="sc-stripe"></div>
-        <div class="sc-inner">
-          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="11" x2="22" y2="11"/></svg></div>
-          <div class="sc-body">
-            <div class="sc-num" id="cnt-account-unfollowers">0</div>
-            <div class="sc-label">Unfollowers</div>
-            <div class="sc-desc">People who unfollowed you</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <!-- FOOTER -->
@@ -449,89 +740,93 @@
 
 <script src="config.js" onerror="console.warn('config.js not found')"></script>
 <script>
-/* CONFIG */
+/* ── CONFIG ── */
 var GH_OWNER = (window.GH_CONFIG && window.GH_CONFIG.owner) || 'KanishJebaMathewM';
 var GH_REPO  = (window.GH_CONFIG && window.GH_CONFIG.repo)  || 'Github-Tracker';
 document.getElementById('syncBtn').href = 'https://github.com/' + GH_OWNER + '/' + GH_REPO + '/actions';
 
-/* DATA SOURCE DEFINITIONS */
+/* ── DATA SOURCE DEFINITIONS ── */
 var DS = {
-  'truxify-forks':      {file:'forks.json',       badge:'Fork',          cls:'b-fork'},
-  'truxify-stars':      {file:'stars.json',        badge:'Starred',       cls:'b-star'},
-  'truxify-unforks':    {file:'unforks.json',      badge:'Removed Fork',  cls:'b-ufk'},
-  'truxify-unstars':    {file:'unstars.json',      badge:'Unstarred',     cls:'b-ust'},
-  'dsa-forks':          {file:'forks_dsa.json',    badge:'Fork',          cls:'b-fork'},
-  'dsa-stars':          {file:'stars_dsa.json',    badge:'Starred',       cls:'b-star'},
-  'dsa-unforks':        {file:'unforks_dsa.json',  badge:'Removed Fork',  cls:'b-ufk'},
-  'dsa-unstars':        {file:'unstars_dsa.json',  badge:'Unstarred',     cls:'b-ust'},
-  'account-followers':  {file:'followers.json',    badge:'Follower',      cls:'b-fol'},
-  'account-following':  {file:'following.json',    badge:'Following',     cls:'b-ing'},
-  'account-nfb':        {file:null,                badge:"Doesn't Follow Back", cls:'b-nfb'},
-  'account-unfollowers':{file:'unfollowers.json',  badge:'Unfollowed',    cls:'b-ufl'},
+  'truxify-forks':      { file: 'forks.json',       badge: 'Fork',               cls: 'b-fork' },
+  'truxify-stars':      { file: 'stars.json',        badge: 'Starred',            cls: 'b-star' },
+  'truxify-unforks':    { file: 'unforks.json',      badge: 'Removed Fork',       cls: 'b-ufk'  },
+  'truxify-unstars':    { file: 'unstars.json',      badge: 'Unstarred',          cls: 'b-ust'  },
+  'dsa-forks':          { file: 'forks_dsa.json',    badge: 'Fork',               cls: 'b-fork' },
+  'dsa-stars':          { file: 'stars_dsa.json',    badge: 'Starred',            cls: 'b-star' },
+  'dsa-unforks':        { file: 'unforks_dsa.json',  badge: 'Removed Fork',       cls: 'b-ufk'  },
+  'dsa-unstars':        { file: 'unstars_dsa.json',  badge: 'Unstarred',          cls: 'b-ust'  },
+  'account-followers':  { file: 'followers.json',    badge: 'Follower',           cls: 'b-fol'  },
+  'account-following':  { file: 'following.json',    badge: 'Following',          cls: 'b-ing'  },
+  'account-nfb':        { file: null,                badge: "Doesn't Follow Back",cls: 'b-nfb'  },
+  'account-unfollowers':{ file: 'unfollowers.json',  badge: 'Unfollowed',         cls: 'b-ufl'  },
 };
 
 var LABELS = {
-  'truxify-forks':'Truxify \u2014 Forks',
-  'truxify-stars':'Truxify \u2014 Stars',
-  'truxify-unforks':'Truxify \u2014 Unforks',
-  'truxify-unstars':'Truxify \u2014 Unstars',
-  'dsa-forks':'DSA_Studio \u2014 Forks',
-  'dsa-stars':'DSA_Studio \u2014 Stars',
-  'dsa-unforks':'DSA_Studio \u2014 Unforks',
-  'dsa-unstars':'DSA_Studio \u2014 Unstars',
-  'account-followers':'Followers',
-  'account-following':'Following',
-  'account-nfb':"Don't Follow Back",
+  'truxify-forks':      'Truxify \u2014 Forks',
+  'truxify-stars':      'Truxify \u2014 Stars',
+  'truxify-unforks':    'Truxify \u2014 Unforks',
+  'truxify-unstars':    'Truxify \u2014 Unstars',
+  'dsa-forks':          'DSA_Studio \u2014 Forks',
+  'dsa-stars':          'DSA_Studio \u2014 Stars',
+  'dsa-unforks':        'DSA_Studio \u2014 Unforks',
+  'dsa-unstars':        'DSA_Studio \u2014 Unstars',
+  'account-followers':  'Followers',
+  'account-following':  'Following',
+  'account-nfb':        "Don't Follow Back",
   'account-unfollowers':'Unfollowers',
 };
 
 var COLORS = {
-  'truxify-forks':'#a371f7','truxify-stars':'#e3b341',
-  'truxify-unforks':'#f0883e','truxify-unstars':'#39d3c3',
-  'dsa-forks':'#a371f7','dsa-stars':'#e3b341',
-  'dsa-unforks':'#f0883e','dsa-unstars':'#39d3c3',
-  'account-followers':'#3fb950','account-following':'#4c8ef7',
-  'account-nfb':'#f778ba','account-unfollowers':'#f85149',
+  'truxify-forks':      '#a371f7',
+  'truxify-stars':      '#e3b341',
+  'truxify-unforks':    '#f0883e',
+  'truxify-unstars':    '#39d3c3',
+  'dsa-forks':          '#a371f7',
+  'dsa-stars':          '#e3b341',
+  'dsa-unforks':        '#f0883e',
+  'dsa-unstars':        '#39d3c3',
+  'account-followers':  '#3fb950',
+  'account-following':  '#4c8ef7',
+  'account-nfb':        '#f778ba',
+  'account-unfollowers':'#f85149',
 };
 
-/* NORMALIZE */
+/* ── NORMALIZE ── */
 function norm(item, panelId) {
   if (panelId.indexOf('-forks') !== -1 && panelId.indexOf('un') === -1) {
-    // forks
     var u = item.owner || item.login || '';
-    return {username:u, avatar_url:item.avatar_url||'', html_url:item.html_url||('https://github.com/'+u), date:item.created_at||null};
+    return { username: u, avatar_url: item.avatar_url || '', html_url: item.html_url || ('https://github.com/' + u), date: item.created_at || null };
   }
   if (panelId.indexOf('-unforks') !== -1) {
     var u = item.owner || item.username || '';
-    return {username:u, avatar_url:item.avatar_url||'', html_url:item.html_url||('https://github.com/'+u), date:item.date||null};
+    return { username: u, avatar_url: item.avatar_url || '', html_url: item.html_url || ('https://github.com/' + u), date: item.date || null };
   }
-  // default: username field
   var u = item.username || item.login || '';
-  return {username:u, avatar_url:item.avatar_url||('https://github.com/'+u+'.png'), html_url:item.html_url||('https://github.com/'+u), date:item.date||item.created_at||item.starred_at||null};
+  return { username: u, avatar_url: item.avatar_url || ('https://github.com/' + u + '.png'), html_url: item.html_url || ('https://github.com/' + u), date: item.date || item.created_at || item.starred_at || null };
 }
 
-/* FETCH */
+/* ── FETCH ── */
 function fetchJSON(file) {
   return fetch('./data/' + file + '?t=' + Date.now())
-    .then(function(r){return r.ok ? r.json() : null;})
-    .catch(function(){return null;});
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .catch(function() { return null; });
 }
 
-/* TIME */
+/* ── TIME ── */
 function fmtAgo(iso) {
   if (!iso) return 'Just now';
   var diff = Math.floor((Date.now() - new Date(iso)) / 1000);
   if (diff < 60)    return 'Just now';
-  if (diff < 3600)  return Math.floor(diff/60) + 'm ago';
-  if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
-  return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  if (diff < 3600)  return Math.floor(diff / 60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 function fmtDate(iso) {
   if (!iso) return '';
-  return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-/* LETTER AVATAR */
+/* ── LETTER AVATAR ── */
 var AV_COLORS = ['#a371f7','#4c8ef7','#3fb950','#e3b341','#f0883e','#39d3c3','#f778ba','#f85149'];
 function avColor(name) {
   var n = 0;
@@ -539,7 +834,7 @@ function avColor(name) {
   return AV_COLORS[n % AV_COLORS.length];
 }
 
-/* MAKE TILE */
+/* ── MAKE TILE ── */
 function makeTile(item, badge, cls) {
   var a = document.createElement('a');
   a.className = 'utile';
@@ -548,12 +843,12 @@ function makeTile(item, badge, cls) {
   a.rel = 'noopener';
   a.dataset.name = (item.username || '').toLowerCase();
 
-  var letter = (item.username || '?')[0].toUpperCase();
-  var color  = avColor(item.username || '');
+  var letter  = (item.username || '?')[0].toUpperCase();
+  var color   = avColor(item.username || '');
   var dateStr = item.date ? fmtDate(item.date) : '';
 
   a.innerHTML =
-    '<img class="avatar" src="' + (item.avatar_url || '') + '" alt="' + (item.username||'') + '" loading="lazy">' +
+    '<img class="avatar" src="' + (item.avatar_url || '') + '" alt="' + (item.username || '') + '" loading="lazy">' +
     '<div class="letter-av" style="background:' + color + ';display:none;">' + letter + '</div>' +
     '<div class="uname">' + (item.username || '') + '</div>' +
     (dateStr ? '<div class="udate">' + dateStr + '</div>' : '') +
@@ -561,50 +856,38 @@ function makeTile(item, badge, cls) {
 
   var img = a.querySelector('img.avatar');
   var lav = a.querySelector('.letter-av');
-  img.addEventListener('error', function(){
+  img.addEventListener('error', function() {
     this.style.display = 'none';
-    lav.style.display = 'flex';
+    lav.style.display  = 'flex';
   });
   return a;
 }
 
-/* CACHED DATA */
+/* ── CACHE ── */
 var _cache = {};
 
-/* PANEL STATE */
+/* ── PANEL STATE ── */
 var activePanel = null;
-var panelAnchor = null; // which section the panel is currently after
-
-function getPanelAnchor(panelId) {
-  if (panelId.indexOf('truxify') === 0) return 'section-truxify';
-  if (panelId.indexOf('dsa')     === 0) return 'section-dsa';
-  return 'section-account';
-}
-
-function movePanelAfter(sectionId) {
-  var section = document.getElementById(sectionId);
-  var panel   = document.getElementById('detail-panel');
-  if (!section || !panel) return;
-  // insert panel as next sibling of section
-  section.parentNode.insertBefore(panel, section.nextSibling);
-  panelAnchor = sectionId;
-}
 
 function openPanel(panelId) {
-  var targetAnchor = getPanelAnchor(panelId);
-  movePanelAfter(targetAnchor);
-
   var panel = document.getElementById('detail-panel');
+
   document.getElementById('detail-title').textContent = LABELS[panelId] || panelId;
 
-  var color = COLORS[panelId] || '#4c8ef7';
+  var color  = COLORS[panelId] || '#4c8ef7';
   var iconEl = document.getElementById('detail-icon');
   iconEl.style.background = color + '22';
   iconEl.innerHTML = '';
 
-  document.querySelectorAll('.sc').forEach(function(c){ c.classList.remove('active'); });
-  var card = document.querySelector('.sc[data-panel="' + panelId + '"]');
-  if (card) card.classList.add('active');
+  /* Sync active state on stat-rows */
+  document.querySelectorAll('.stat-row').forEach(function(r) { r.classList.remove('active'); });
+  var row = document.querySelector('.stat-row[data-panel="' + panelId + '"]');
+  if (row) row.classList.add('active');
+
+  /* Sync active state on hero chips */
+  document.querySelectorAll('.hero-chip').forEach(function(c) { c.classList.remove('chip-active'); });
+  var chip = document.querySelector('.hero-chip[data-panel="' + panelId + '"]');
+  if (chip) chip.classList.add('chip-active');
 
   activePanel = panelId;
   history.replaceState(null, '', '#' + panelId);
@@ -613,8 +896,8 @@ function openPanel(panelId) {
 
   panel.classList.add('open');
 
-  setTimeout(function(){
-    panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  setTimeout(function() {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 50);
 
   renderGrid(panelId);
@@ -622,11 +905,13 @@ function openPanel(panelId) {
 
 function closePanel() {
   document.getElementById('detail-panel').classList.remove('open');
-  document.querySelectorAll('.sc').forEach(function(c){ c.classList.remove('active'); });
+  document.querySelectorAll('.stat-row').forEach(function(r)  { r.classList.remove('active'); });
+  document.querySelectorAll('.hero-chip').forEach(function(c) { c.classList.remove('chip-active'); });
   activePanel = null;
   history.replaceState(null, '', window.location.pathname);
 }
 
+/* ── RENDER GRID ── */
 function renderGrid(panelId) {
   var grid    = document.getElementById('detail-grid');
   var countEl = document.getElementById('detail-count');
@@ -661,13 +946,13 @@ function renderGrid(panelId) {
   });
 }
 
-/* SEARCH */
+/* ── SEARCH ── */
 document.getElementById('detail-search-input').addEventListener('input', function() {
   if (!activePanel) return;
-  var q = this.value.toLowerCase().trim();
+  var q   = this.value.toLowerCase().trim();
   var tiles = document.querySelectorAll('#detail-grid .utile');
   var vis = 0;
-  tiles.forEach(function(t){
+  tiles.forEach(function(t) {
     var show = !q || t.dataset.name.indexOf(q) !== -1;
     t.style.display = show ? '' : 'none';
     if (show) vis++;
@@ -685,27 +970,41 @@ document.getElementById('detail-search-input').addEventListener('input', functio
   }
 });
 
-/* CARD CLICKS */
-document.querySelectorAll('.sc[data-panel]').forEach(function(card) {
-  card.addEventListener('click', function() {
+/* ── CLICKS (event delegation on main) ── */
+document.querySelector('.main').addEventListener('click', function(e) {
+  var row = e.target.closest('.stat-row[data-panel]');
+  if (row) {
+    var id = row.dataset.panel;
+    if (activePanel === id) { closePanel(); } else { openPanel(id); }
+    return;
+  }
+});
+
+/* ── HERO CHIP CLICKS ── */
+document.querySelectorAll('.hero-chip[data-panel]').forEach(function(chip) {
+  chip.addEventListener('click', function() {
     var id = this.dataset.panel;
-    if (activePanel === id) {
-      closePanel();
-    } else {
-      openPanel(id);
-    }
+    if (activePanel === id) { closePanel(); } else { openPanel(id); }
   });
 });
+
+/* ── CLOSE BUTTON ── */
 document.getElementById('detail-close').addEventListener('click', closePanel);
 
-/* HASH ROUTING */
+/* ── HASH ROUTING ── */
 function restoreHash() {
   var tab = location.hash.slice(1);
   if (tab && DS[tab]) openPanel(tab);
 }
 window.addEventListener('hashchange', restoreHash);
 
-/* MAIN INIT */
+/* ── HELPERS ── */
+function set(id, val) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+/* ── INIT ── */
 function init() {
   Promise.all([
     fetchJSON('snapshot.json'),
@@ -721,85 +1020,113 @@ function init() {
     fetchJSON('unforks_dsa.json'),
     fetchJSON('unstars_dsa.json'),
   ]).then(function(results) {
-    var snap=results[0], followers=results[1], following=results[2],
-        unfollowers=results[3], forks=results[4], unforks=results[5],
-        stars=results[6], unstars=results[7],
-        forksDsa=results[8], starsDsa=results[9],
-        unforksDsa=results[10], unstarsDsa=results[11];
+    var snap        = results[0];
+    var followers   = results[1];
+    var following   = results[2];
+    var unfollowers = results[3];
+    var forks       = results[4];
+    var unforks     = results[5];
+    var stars       = results[6];
+    var unstars     = results[7];
+    var forksDsa    = results[8];
+    var starsDsa    = results[9];
+    var unforksDsa  = results[10];
+    var unstarsDsa  = results[11];
 
-    /* Normalize array results */
     function toArr(v) {
       if (!v) return [];
       if (!Array.isArray(v)) return [v];
       return v;
     }
-    followers  = toArr(followers);
-    following  = toArr(following);
-    unfollowers= toArr(unfollowers);
-    forks      = toArr(forks);
-    unforks    = toArr(unforks);
-    unstars    = toArr(unstars);
-    forksDsa   = toArr(forksDsa);
-    unforksDsa = toArr(unforksDsa);
-    unstarsDsa = toArr(unstarsDsa);
 
-    /* stars.json may be empty — fallback to snapshot usernames */
+    followers   = toArr(followers);
+    following   = toArr(following);
+    unfollowers = toArr(unfollowers);
+    forks       = toArr(forks);
+    unforks     = toArr(unforks);
+    unstars     = toArr(unstars);
+    forksDsa    = toArr(forksDsa);
+    unforksDsa  = toArr(unforksDsa);
+    unstarsDsa  = toArr(unstarsDsa);
+
+    /* stars.json fallback to snapshot */
     var starsArr = toArr(stars);
     if (starsArr.length === 0 && snap && snap.stars && snap.stars.length) {
-      starsArr = snap.stars.map(function(u){
-        return {username:u, avatar_url:'https://github.com/'+u+'.png', html_url:'https://github.com/'+u};
+      starsArr = snap.stars.map(function(u) {
+        return { username: u, avatar_url: 'https://github.com/' + u + '.png', html_url: 'https://github.com/' + u };
       });
     }
     /* stars_dsa.json fallback */
     var starsDsaArr = toArr(starsDsa);
     if (starsDsaArr.length === 0 && snap && snap.stars_dsa && snap.stars_dsa.length) {
-      starsDsaArr = snap.stars_dsa.map(function(u){
-        return {username:u, avatar_url:'https://github.com/'+u+'.png', html_url:'https://github.com/'+u};
+      starsDsaArr = snap.stars_dsa.map(function(u) {
+        return { username: u, avatar_url: 'https://github.com/' + u + '.png', html_url: 'https://github.com/' + u };
       });
     }
 
-    /* Compute NFB */
+    /* Compute NFB (you follow, they don't follow back) */
     var folSet = {};
-    followers.forEach(function(u){ folSet[(u.username||u.login||'').toLowerCase()] = true; });
-    var nfb = following.filter(function(u){ return !folSet[(u.username||u.login||'').toLowerCase()]; });
+    followers.forEach(function(u) { folSet[(u.username || u.login || '').toLowerCase()] = true; });
+    var nfb = following.filter(function(u) { return !folSet[(u.username || u.login || '').toLowerCase()]; });
 
-    /* Store in cache */
-    _cache['truxify-forks']       = forks;
-    _cache['truxify-stars']       = starsArr;
-    _cache['truxify-unforks']     = unforks;
-    _cache['truxify-unstars']     = unstars;
-    _cache['dsa-forks']           = forksDsa;
-    _cache['dsa-stars']           = starsDsaArr;
-    _cache['dsa-unforks']         = unforksDsa;
-    _cache['dsa-unstars']         = unstarsDsa;
-    _cache['account-followers']   = followers;
-    _cache['account-following']   = following;
-    _cache['account-nfb']         = nfb;
-    _cache['account-unfollowers'] = unfollowers;
+    /* Populate cache */
+    _cache['truxify-forks']        = forks;
+    _cache['truxify-stars']        = starsArr;
+    _cache['truxify-unforks']      = unforks;
+    _cache['truxify-unstars']      = unstars;
+    _cache['dsa-forks']            = forksDsa;
+    _cache['dsa-stars']            = starsDsaArr;
+    _cache['dsa-unforks']          = unforksDsa;
+    _cache['dsa-unstars']          = unstarsDsa;
+    _cache['account-followers']    = followers;
+    _cache['account-following']    = following;
+    _cache['account-nfb']          = nfb;
+    _cache['account-unfollowers']  = unfollowers;
 
-    /* Update counters from snapshot */
-    if (snap) {
-      set('cnt-truxify-forks',    snap.forks_count     || forks.length     || 331);
-      set('cnt-truxify-stars',    snap.stars_count     || starsArr.length  || 85);
-      set('cnt-dsa-forks',        snap.forks_dsa_count || forksDsa.length  || 52);
-      set('cnt-dsa-stars',        snap.stars_dsa_count || starsDsaArr.length || 42);
-      set('cnt-account-followers',snap.followers_count || followers.length || 86);
-      set('cnt-account-following',snap.following_count || following.length || 40);
+    /* Update counters — prefer snapshot numbers, fall back to array length */
+    var truxifyForksCnt  = (snap && snap.forks_count)       || forks.length       || 0;
+    var truxifyStarsCnt  = (snap && snap.stars_count)       || starsArr.length    || 0;
+    var dsaForksCnt      = (snap && snap.forks_dsa_count)   || forksDsa.length    || 0;
+    var dsaStarsCnt      = (snap && snap.stars_dsa_count)   || starsDsaArr.length || 0;
+    var followersCnt     = (snap && snap.followers_count)   || followers.length   || 0;
+    var followingCnt     = (snap && snap.following_count)   || following.length   || 0;
+
+    /* cnt-* ids in cards */
+    set('cnt-truxify-forks',    truxifyForksCnt);
+    set('cnt-truxify-stars',    truxifyStarsCnt);
+    set('cnt-truxify-unforks',  unforks.length);
+    set('cnt-truxify-unstars',  unstars.length);
+    set('cnt-dsa-forks',        dsaForksCnt);
+    set('cnt-dsa-stars',        dsaStarsCnt);
+    set('cnt-dsa-unforks',      unforksDsa.length);
+    set('cnt-dsa-unstars',      unstarsDsa.length);
+    set('cnt-account-followers',  followersCnt);
+    set('cnt-account-following',  followingCnt);
+    set('cnt-account-nfb',        nfb.length);
+    set('cnt-account-unfollowers',unfollowers.length);
+
+    /* hc-* ids in hero strip */
+    set('hc-account-followers',  followersCnt);
+    set('hc-account-following',  followingCnt);
+    set('hc-account-nfb',        nfb.length);
+    set('hc-account-unfollowers',unfollowers.length);
+    set('hc-dsa-forks',          dsaForksCnt);
+    set('hc-dsa-stars',          dsaStarsCnt);
+    set('hc-dsa-unforks',        unforksDsa.length);
+    set('hc-dsa-unstars',        unstarsDsa.length);
+    set('hc-truxify-forks',      truxifyForksCnt);
+    set('hc-truxify-stars',      truxifyStarsCnt);
+    set('hc-truxify-unforks',    unforks.length);
+    set('hc-truxify-unstars',    unstars.length);
+
+    /* Timestamps */
+    if (snap && snap.last_updated) {
       var t = fmtAgo(snap.last_updated);
-      var nu = document.getElementById('navUpdated');
-      var fu = document.getElementById('footerUpdated');
-      if (nu) nu.textContent = t;
-      if (fu) fu.textContent = t;
+      set('navUpdated',    t);
+      set('footerUpdated', t);
     }
-    /* Update counts from actual arrays */
-    set('cnt-truxify-unforks',   unforks.length);
-    set('cnt-truxify-unstars',   unstars.length);
-    set('cnt-dsa-unforks',       unforksDsa.length);
-    set('cnt-dsa-unstars',       unstarsDsa.length);
-    set('cnt-account-nfb',       nfb.length);
-    set('cnt-account-unfollowers', unfollowers.length);
 
-    /* If a panel is open, re-render it */
+    /* Re-render open panel (if any) */
     if (activePanel) renderGrid(activePanel);
 
     /* Hash routing */
@@ -807,19 +1134,7 @@ function init() {
   });
 }
 
-function set(id, val) {
-  var el = document.getElementById(id);
-  if (el) el.textContent = val;
-}
-
-/* Position detail panel after Truxify initially */
-movePanelAfter('section-truxify');
-
-document.addEventListener('DOMContentLoaded', function() {
-  init();
-});
-
-/* Also run init in case DOMContentLoaded already fired */
+document.addEventListener('DOMContentLoaded', function() { init(); });
 if (document.readyState !== 'loading') init();
 </script>
 </body>
