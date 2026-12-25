@@ -103,66 +103,6 @@
     .btn-sync:active { transform: scale(.97); }
     .btn-sync svg { width:14px; height:14px; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 
-    /* ─── HERO STRIP ─── */
-    .hero-strip {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.6rem 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .hero-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      padding-left: 0.75rem;
-    }
-    .hero-group.hg-account { border-left: 3px solid var(--green); }
-    .hero-group.hg-dsa     { border-left: 3px solid var(--purple); }
-    .hero-group.hg-truxify { border-left: 3px solid var(--blue); }
-    .hero-group-label {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .hero-chips {
-      display: flex;
-      flex-direction: row;
-      gap: 1rem;
-    }
-    .hero-chip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.3rem 0.5rem;
-      border-radius: 6px;
-      transition: background 0.15s;
-      text-align: center;
-      min-width: 48px;
-    }
-    .hero-chip:hover { background: var(--surface2); }
-    .hero-chip.chip-active { background: var(--surface2); }
-    .hc-num {
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    .hc-label {
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
-
     /* ─── MAIN ─── */
     .main {
       flex: 1;
@@ -443,80 +383,6 @@
     </a>
   </div>
 </nav>
-
-<!-- HERO STRIP -->
-<div class="hero-strip">
-
-  <!-- Group 1: Account -->
-  <div class="hero-group hg-account">
-    <div class="hero-group-label">Account</div>
-    <div class="hero-chips">
-      <button class="hero-chip" data-panel="account-followers">
-        <span class="hc-num" id="hc-account-followers" style="color:var(--green)">—</span>
-        <span class="hc-label">Followers</span>
-      </button>
-      <button class="hero-chip" data-panel="account-following">
-        <span class="hc-num" id="hc-account-following" style="color:var(--blue)">—</span>
-        <span class="hc-label">Following</span>
-      </button>
-      <button class="hero-chip" data-panel="account-nfb">
-        <span class="hc-num" id="hc-account-nfb" style="color:var(--pink)">—</span>
-        <span class="hc-label">NFB</span>
-      </button>
-      <button class="hero-chip" data-panel="account-unfollowers">
-        <span class="hc-num" id="hc-account-unfollowers" style="color:var(--red)">—</span>
-        <span class="hc-label">Unfollow</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Group 2: DSA_Studio -->
-  <div class="hero-group hg-dsa">
-    <div class="hero-group-label">DSA_Studio ⭐</div>
-    <div class="hero-chips">
-      <button class="hero-chip" data-panel="dsa-forks">
-        <span class="hc-num" id="hc-dsa-forks" style="color:var(--purple)">—</span>
-        <span class="hc-label">Forks</span>
-      </button>
-      <button class="hero-chip" data-panel="dsa-stars">
-        <span class="hc-num" id="hc-dsa-stars" style="color:var(--gold)">—</span>
-        <span class="hc-label">Stars</span>
-      </button>
-      <button class="hero-chip" data-panel="dsa-unforks">
-        <span class="hc-num" id="hc-dsa-unforks" style="color:var(--orange)">—</span>
-        <span class="hc-label">Unforks</span>
-      </button>
-      <button class="hero-chip" data-panel="dsa-unstars">
-        <span class="hc-num" id="hc-dsa-unstars" style="color:var(--teal)">—</span>
-        <span class="hc-label">Unstars</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Group 3: Truxify -->
-  <div class="hero-group hg-truxify">
-    <div class="hero-group-label">Truxify ⭐</div>
-    <div class="hero-chips">
-      <button class="hero-chip" data-panel="truxify-forks">
-        <span class="hc-num" id="hc-truxify-forks" style="color:var(--purple)">—</span>
-        <span class="hc-label">Forks</span>
-      </button>
-      <button class="hero-chip" data-panel="truxify-stars">
-        <span class="hc-num" id="hc-truxify-stars" style="color:var(--gold)">—</span>
-        <span class="hc-label">Stars</span>
-      </button>
-      <button class="hero-chip" data-panel="truxify-unforks">
-        <span class="hc-num" id="hc-truxify-unforks" style="color:var(--orange)">—</span>
-        <span class="hc-label">Unforks</span>
-      </button>
-      <button class="hero-chip" data-panel="truxify-unstars">
-        <span class="hc-num" id="hc-truxify-unstars" style="color:var(--teal)">—</span>
-        <span class="hc-label">Unstars</span>
-      </button>
-    </div>
-  </div>
-
-</div><!-- /hero-strip -->
 
 <!-- MAIN -->
 <main class="main">
@@ -884,11 +750,6 @@ function openPanel(panelId) {
   var row = document.querySelector('.stat-row[data-panel="' + panelId + '"]');
   if (row) row.classList.add('active');
 
-  /* Sync active state on hero chips */
-  document.querySelectorAll('.hero-chip').forEach(function(c) { c.classList.remove('chip-active'); });
-  var chip = document.querySelector('.hero-chip[data-panel="' + panelId + '"]');
-  if (chip) chip.classList.add('chip-active');
-
   activePanel = panelId;
   history.replaceState(null, '', '#' + panelId);
 
@@ -1104,20 +965,6 @@ function init() {
     set('cnt-account-following',  followingCnt);
     set('cnt-account-nfb',        nfb.length);
     set('cnt-account-unfollowers',unfollowers.length);
-
-    /* hc-* ids in hero strip */
-    set('hc-account-followers',  followersCnt);
-    set('hc-account-following',  followingCnt);
-    set('hc-account-nfb',        nfb.length);
-    set('hc-account-unfollowers',unfollowers.length);
-    set('hc-dsa-forks',          dsaForksCnt);
-    set('hc-dsa-stars',          dsaStarsCnt);
-    set('hc-dsa-unforks',        unforksDsa.length);
-    set('hc-dsa-unstars',        unstarsDsa.length);
-    set('hc-truxify-forks',      truxifyForksCnt);
-    set('hc-truxify-stars',      truxifyStarsCnt);
-    set('hc-truxify-unforks',    unforks.length);
-    set('hc-truxify-unstars',    unstars.length);
 
     /* Timestamps */
     if (snap && snap.last_updated) {
