@@ -13,6 +13,7 @@ except ImportError:
 GITHUB_TOKEN = os.environ.get("GH_PAT") or os.environ.get("GITHUB_TOKEN", "")
 GITHUB_USERNAME = os.environ.get("GITHUB_USERNAME") or "KanishJebaMathewM"
 TRACK_REPO = os.environ.get("TRACK_REPO") or "KanishJebaMathewM/Truxify"
+TRACK_REPO_2 = os.environ.get("TRACK_REPO_2") or "KanishJebaMathewM/DSA_Studio"
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
 # Debug: show which token source is active (mask the value)
@@ -62,10 +63,10 @@ def get_following():
     return [{"username": u["login"], "avatar_url": u["avatar_url"], "html_url": u["html_url"]} for u in users]
 
 
-def get_forks():
-    if not TRACK_REPO:
+def get_forks(repo):
+    if not repo:
         return []
-    forks = paginate(f"https://api.github.com/repos/{TRACK_REPO}/forks")
+    forks = paginate(f"https://api.github.com/repos/{repo}/forks")
     return [{
         "owner": f["owner"]["login"],
         "avatar_url": f["owner"]["avatar_url"],
@@ -74,11 +75,11 @@ def get_forks():
     } for f in forks]
 
 
-def get_repo_info():
-    if not TRACK_REPO:
+def get_repo_info(repo):
+    if not repo:
         return {}
     try:
-        resp = requests.get(f"https://api.github.com/repos/{TRACK_REPO}", headers=HEADERS)
+        resp = requests.get(f"https://api.github.com/repos/{repo}", headers=HEADERS)
         if resp.status_code == 200:
             return resp.json()
     except Exception as e:
@@ -86,18 +87,18 @@ def get_repo_info():
     return {}
 
 
-def get_stargazers():
+def get_stargazers(repo):
     """
-    Fetch users who starred TRACK_REPO (i.e., who starred KanishJebaMathewM/Truxify).
+    Fetch users who starred the given repo.
     Requires public_repo scope on a classic PAT.
     """
-    if not TRACK_REPO:
+    if not repo:
         return []
     results = []
     page = 1
     while True:
         resp = requests.get(
-            f"https://api.github.com/repos/{TRACK_REPO}/stargazers?per_page=100&page={page}",
+            f"https://api.github.com/repos/{repo}/stargazers?per_page=100&page={page}",
             headers=HEADERS,
         )
         if resp.status_code in (401, 403, 404):
@@ -196,17 +197,17 @@ def main():
     print(f"  Found {len(current_following)} following")
 
     print("Fetching forks...")
-    current_forks = get_forks()
+    current_forks = get_forks(TRACK_REPO)
     print(f"  Found {len(current_forks)} forks")
 
     print("Fetching stargazers (who starred Truxify)...")
-    current_stars = get_stargazers()
+    current_stars = get_stargazers(TRACK_REPO)
     api_stars_available = len(current_stars) > 0
 
     print("Fetching repos you've starred...")
     current_starred_repos = get_starred_repos()
 
-    repo_info = get_repo_info()
+    repo_info = get_repo_info(TRACK_REPO)
     stars_total = repo_info.get("stargazers_count", len(current_stars))
     print(f"  Found {len(current_stars)} stargazers on {TRACK_REPO}")
     print(f"  You've personally starred {len(current_starred_repos)} repos")
@@ -330,7 +331,7 @@ def main():
         })
         print(f"  Unstar detected: {username}")
 
-    # Save all data files
+    # Save all Truxify data files
     save_json("followers.json", current_followers)
     save_json("following.json", current_following)
     save_json("forks.json", current_forks)
@@ -341,9 +342,87 @@ def main():
     save_json("unforks.json", unforks_history)
     save_json("unstars.json", unstars_history)
 
+    # --- DSA_Studio tracking ---
+    print(f"\nFetching forks for {TRACK_REPO_2}...")
+    current_forks_dsa = get_forks(TRACK_REPO_2)
+    print(f"  Found {len(current_forks_dsa)} forks")
+
+    print(f"Fetching stargazers for {TRACK_REPO_2}...")
+    current_stars_dsa = get_stargazers(TRACK_REPO_2)
+    api_stars_dsa_available = len(current_stars_dsa) > 0
+
+    repo_info_dsa = get_repo_info(TRACK_REPO_2)
+    stars_dsa_total = repo_info_dsa.get("stargazers_count", len(current_stars_dsa))
+    print(f"  Found {len(current_stars_dsa)} stargazers on {TRACK_REPO_2}")
+
+    # If API returned empty, preserve previously saved DSA_Studio stars
+    if not api_stars_dsa_available:
+        prev_stars_dsa_file = load_json("stars_dsa.json") or []
+        if prev_stars_dsa_file:
+            print("  Using previously saved stars_dsa.json (API unavailable)")
+            current_stars_dsa = prev_stars_dsa_file
+
+    # Load previous DSA_Studio snapshot values
+    prev_forks_dsa_snap = set(prev_snapshot.get("forks_dsa", []))
+    prev_stars_dsa_snap = set(prev_snapshot.get("stars_dsa", []))
+
+    # Safety guard for DSA_Studio
+    dsa_ok = True
+    if len(current_forks_dsa) == 0 and len(prev_forks_dsa_snap) > 0:
+        print("  WARNING: DSA_Studio forks came back empty but snapshot has data — skipping DSA change detection.")
+        dsa_ok = False
+    if len(current_stars_dsa) == 0 and len(prev_stars_dsa_snap) > 0:
+        print("  WARNING: DSA_Studio stars came back empty but snapshot has data — skipping DSA change detection.")
+        dsa_ok = False
+
+    if not dsa_ok:
+        print("\nAborting DSA_Studio update — API responses were empty unexpectedly.")
+        print("DSA_Studio data files will not be modified.")
+    else:
+        curr_fork_dsa_owners = {f["owner"] for f in current_forks_dsa}
+        curr_star_dsa_users = {s["username"] for s in current_stars_dsa}
+
+        new_unforks_dsa = prev_forks_dsa_snap - curr_fork_dsa_owners
+        new_unstars_dsa = prev_stars_dsa_snap - curr_star_dsa_users
+
+        unforks_dsa_history = load_json("unforks_dsa.json") or []
+        unstars_dsa_history = load_json("unstars_dsa.json") or []
+
+        prev_forks_dsa_data = load_json("forks_dsa.json") or []
+        prev_stars_dsa_data = load_json("stars_dsa.json") or []
+        prev_fork_dsa_map = {f["owner"]: f for f in prev_forks_dsa_data}
+        prev_star_dsa_map = {s["username"]: s for s in prev_stars_dsa_data}
+
+        for owner in sorted(new_unforks_dsa):
+            info = prev_fork_dsa_map.get(owner, {})
+            unforks_dsa_history.append({
+                "owner": owner,
+                "avatar_url": info.get("avatar_url", ""),
+                "html_url": info.get("html_url", ""),
+                "date": now,
+            })
+            print(f"  DSA_Studio unfork detected: {owner}")
+
+        for username in sorted(new_unstars_dsa):
+            info = prev_star_dsa_map.get(username, {})
+            unstars_dsa_history.append({
+                "username": username,
+                "avatar_url": info.get("avatar_url", ""),
+                "html_url": info.get("html_url", f"https://github.com/{username}"),
+                "date": now,
+            })
+            print(f"  DSA_Studio unstar detected: {username}")
+
+        save_json("forks_dsa.json", current_forks_dsa)
+        save_json("stars_dsa.json", current_stars_dsa)
+        save_json("unforks_dsa.json", unforks_dsa_history)
+        save_json("unstars_dsa.json", unstars_dsa_history)
+
     elapsed = round(time.monotonic() - start_time, 2)
 
-    # Save snapshot
+    # Save snapshot (Truxify fields unchanged; DSA_Studio fields added)
+    curr_fork_dsa_owners_snap = {f["owner"] for f in current_forks_dsa} if dsa_ok else prev_forks_dsa_snap
+    curr_star_dsa_users_snap = {s["username"] for s in current_stars_dsa} if dsa_ok else prev_stars_dsa_snap
     snapshot = {
         "last_updated": now,
         "run_duration_seconds": elapsed,
@@ -356,12 +435,17 @@ def main():
         "following": sorted(curr_following_names),
         "forks": sorted(curr_fork_owners),
         "stars": sorted(curr_star_users),  # usernames who starred Truxify
+        "forks_dsa_count": len(curr_fork_dsa_owners_snap),
+        "stars_dsa_count": stars_dsa_total if dsa_ok else len(curr_star_dsa_users_snap),
+        "forks_dsa": sorted(curr_fork_dsa_owners_snap),
+        "stars_dsa": sorted(curr_star_dsa_users_snap),
     }
     save_json("snapshot.json", snapshot)
 
     print(f"\nDone in {elapsed}s! Updated at {now}")
     print(f"  Followers: {len(current_followers)} | Following: {len(current_following)}")
-    print(f"  Forks: {len(current_forks)} | Stars: {len(current_stars)}")
+    print(f"  Truxify — Forks: {len(current_forks)} | Stars: {len(current_stars)}")
+    print(f"  DSA_Studio — Forks: {len(current_forks_dsa)} | Stars: {len(current_stars_dsa)}")
     print(f"  Total unfollowers: {len(unfollowers_history)} | Total unstars: {len(unstars_history)} | Total unforks: {len(unforks_history)}")
 
 

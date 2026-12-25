@@ -31,6 +31,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: KanishJebaMathewM
           TRACK_REPO: KanishJebaMathewM/Truxify
+          TRACK_REPO_2: KanishJebaMathewM/DSA_Studio
         run: python scripts/track.py
 
       - name: Commit and push changes
