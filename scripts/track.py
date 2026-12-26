@@ -1,5 +1,6 @@
 import os
 import json
+import re
 import requests
 from datetime import datetime, timezone
 
@@ -79,7 +80,7 @@ def get_repo_info(repo):
     if not repo:
         return {}
     try:
-        resp = requests.get(f"https://api.github.com/repos/{repo}", headers=HEADERS)
+        resp = requests.get(f"https://api.github.com/repos/{repo}", headers=HEADERS, timeout=15)
         if resp.status_code == 200:
             return resp.json()
     except Exception as e:
@@ -87,19 +88,20 @@ def get_repo_info(repo):
     return {}
 
 
-def get_stargazers(repo):
+def get_stargazers(repo, *, include_ids=False):
     """
     Fetch users who starred the given repo.
     Requires public_repo scope on a classic PAT.
     """
     if not repo:
-        return []
+        return None
     results = []
     page = 1
     while True:
         resp = requests.get(
             f"https://api.github.com/repos/{repo}/stargazers?per_page=100&page={page}",
             headers=HEADERS,
+            timeout=15,
         )
         if resp.status_code in (401, 403, 404):
             print(f"  Note: stargazers endpoint returned HTTP {resp.status_code}.")
@@ -108,9 +110,11 @@ def get_stargazers(repo):
                 print(f"  GitHub message: {err_body.get('message', 'no message')}")
             except Exception:
                 pass
-            return []
+            return None
         resp.raise_for_status()
         data = resp.json()
+        if not isinstance(data, list):
+            raise ValueError("Expected a list of stargazers")
         if not data:
             break
         results.extend(data)
@@ -119,6 +123,7 @@ def get_stargazers(repo):
         "username": s["login"],
         "avatar_url": s["avatar_url"],
         "html_url": s["html_url"],
+        **({"id": s["id"]} if include_ids else {}),
     } for s in results]
 
 
@@ -182,6 +187,51 @@ def save_json(filename, data):
         f.write(new_content)
 
 
+def update_dsa_stars(prev_snapshot, now):
+    print(f"Fetching stargazers for {TRACK_REPO_2}...")
+    prev_users = prev_snapshot.get("stars_dsa", [])
+    count = get_repo_info(TRACK_REPO_2).get("stargazers_count")
+    if type(count) is not int or count < 0:
+        print("  DSA_Studio star count unavailable. Keeping the previous star data.")
+        return prev_snapshot.get("stars_dsa_count", len(prev_users)), prev_users
+
+    try:
+        current_stars = get_stargazers(TRACK_REPO_2, include_ids=True)
+    except (requests.RequestException, ValueError, KeyError, TypeError) as error:
+        print(f"  DSA_Studio stargazer request failed: {error}")
+        current_stars = None
+
+    if current_stars is None or len(current_stars) != count or len({s["id"] for s in current_stars}) != count:
+        print("  DSA_Studio stargazer list unavailable or incomplete. Keeping the previous list and history.")
+        return count, prev_users
+
+    previous_stars = load_json("stars_dsa.json") or []
+    previous_by_id = {}
+    for star in previous_stars:
+        # Legacy API entries carried the account ID in GitHub's avatar URL.
+        # The placeholder entries used username-based URLs.
+        user_id = star.get("id")
+        if user_id is None:
+            match = re.fullmatch(r"https://avatars\.githubusercontent\.com/u/(\d+)(?:\?.*)?", star["avatar_url"])
+            if match is None:
+                previous_by_id.clear()
+                break
+            user_id = int(match[1])
+        previous_by_id[user_id] = star
+
+    if previous_by_id:
+        current_ids = {star["id"] for star in current_stars}
+        history = load_json("unstars_dsa.json") or []
+        for user_id in sorted(previous_by_id.keys() - current_ids):
+            star = previous_by_id[user_id]
+            history.append({**star, "date": now})
+            print(f"  DSA_Studio unstar detected: {star['username']}")
+        save_json("unstars_dsa.json", history)
+
+    save_json("stars_dsa.json", current_stars)
+    return count, [star["username"] for star in current_stars]
+
+
 def main():
     import time
     start_time = time.monotonic()
@@ -201,7 +251,7 @@ def main():
     print(f"  Found {len(current_forks)} forks")
 
     print("Fetching stargazers (who starred Truxify)...")
-    current_stars = get_stargazers(TRACK_REPO)
+    current_stars = get_stargazers(TRACK_REPO) or []
     api_stars_available = len(current_stars) > 0
 
     print("Fetching repos you've starred...")
@@ -347,53 +397,19 @@ def main():
     current_forks_dsa = get_forks(TRACK_REPO_2)
     print(f"  Found {len(current_forks_dsa)} forks")
 
-    print(f"Fetching stargazers for {TRACK_REPO_2}...")
-    current_stars_dsa = get_stargazers(TRACK_REPO_2)
-    api_stars_dsa_available = len(current_stars_dsa) > 0
+    stars_dsa_total, curr_star_dsa_users_snap = update_dsa_stars(prev_snapshot, now)
 
-    repo_info_dsa = get_repo_info(TRACK_REPO_2)
-    stars_dsa_total = repo_info_dsa.get("stargazers_count", len(current_stars_dsa))
-    print(f"  Found {len(current_stars_dsa)} stargazers on {TRACK_REPO_2}")
-
-    # If API returned empty, preserve previously saved DSA_Studio stars
-    if not api_stars_dsa_available:
-        prev_stars_dsa_file = load_json("stars_dsa.json") or []
-        if prev_stars_dsa_file:
-            print("  Using previously saved stars_dsa.json (API unavailable)")
-            current_stars_dsa = prev_stars_dsa_file
-
-    # Load previous DSA_Studio snapshot values
     prev_forks_dsa_snap = set(prev_snapshot.get("forks_dsa", []))
-    prev_stars_dsa_snap = set(prev_snapshot.get("stars_dsa", []))
-
-    # Safety guard for DSA_Studio
-    dsa_ok = True
-    if len(current_forks_dsa) == 0 and len(prev_forks_dsa_snap) > 0:
-        print("  WARNING: DSA_Studio forks came back empty but snapshot has data — skipping DSA change detection.")
-        dsa_ok = False
-    if len(current_stars_dsa) == 0 and len(prev_stars_dsa_snap) > 0:
-        print("  WARNING: DSA_Studio stars came back empty but snapshot has data — skipping DSA change detection.")
-        dsa_ok = False
-
-    if not dsa_ok:
-        print("\nAborting DSA_Studio update — API responses were empty unexpectedly.")
-        print("DSA_Studio data files will not be modified.")
+    curr_fork_dsa_owners_snap = {f["owner"] for f in current_forks_dsa}
+    if not curr_fork_dsa_owners_snap and prev_forks_dsa_snap:
+        print("  WARNING: DSA_Studio forks came back empty but snapshot has data. Keeping the previous forks.")
+        curr_fork_dsa_owners_snap = prev_forks_dsa_snap
     else:
-        curr_fork_dsa_owners = {f["owner"] for f in current_forks_dsa}
-        curr_star_dsa_users = {s["username"] for s in current_stars_dsa}
-
-        new_unforks_dsa = prev_forks_dsa_snap - curr_fork_dsa_owners
-        new_unstars_dsa = prev_stars_dsa_snap - curr_star_dsa_users
-
         unforks_dsa_history = load_json("unforks_dsa.json") or []
-        unstars_dsa_history = load_json("unstars_dsa.json") or []
-
         prev_forks_dsa_data = load_json("forks_dsa.json") or []
-        prev_stars_dsa_data = load_json("stars_dsa.json") or []
         prev_fork_dsa_map = {f["owner"]: f for f in prev_forks_dsa_data}
-        prev_star_dsa_map = {s["username"]: s for s in prev_stars_dsa_data}
 
-        for owner in sorted(new_unforks_dsa):
+        for owner in sorted(prev_forks_dsa_snap - curr_fork_dsa_owners_snap):
             info = prev_fork_dsa_map.get(owner, {})
             unforks_dsa_history.append({
                 "owner": owner,
@@ -403,26 +419,12 @@ def main():
             })
             print(f"  DSA_Studio unfork detected: {owner}")
 
-        for username in sorted(new_unstars_dsa):
-            info = prev_star_dsa_map.get(username, {})
-            unstars_dsa_history.append({
-                "username": username,
-                "avatar_url": info.get("avatar_url", ""),
-                "html_url": info.get("html_url", f"https://github.com/{username}"),
-                "date": now,
-            })
-            print(f"  DSA_Studio unstar detected: {username}")
-
         save_json("forks_dsa.json", current_forks_dsa)
-        save_json("stars_dsa.json", current_stars_dsa)
         save_json("unforks_dsa.json", unforks_dsa_history)
-        save_json("unstars_dsa.json", unstars_dsa_history)
 
     elapsed = round(time.monotonic() - start_time, 2)
 
     # Save snapshot (Truxify fields unchanged; DSA_Studio fields added)
-    curr_fork_dsa_owners_snap = {f["owner"] for f in current_forks_dsa} if dsa_ok else prev_forks_dsa_snap
-    curr_star_dsa_users_snap = {s["username"] for s in current_stars_dsa} if dsa_ok else prev_stars_dsa_snap
     snapshot = {
         "last_updated": now,
         "run_duration_seconds": elapsed,
@@ -436,7 +438,7 @@ def main():
         "forks": sorted(curr_fork_owners),
         "stars": sorted(curr_star_users),  # usernames who starred Truxify
         "forks_dsa_count": len(curr_fork_dsa_owners_snap),
-        "stars_dsa_count": stars_dsa_total if dsa_ok else len(curr_star_dsa_users_snap),
+        "stars_dsa_count": stars_dsa_total,
         "forks_dsa": sorted(curr_fork_dsa_owners_snap),
         "stars_dsa": sorted(curr_star_dsa_users_snap),
     }
@@ -445,7 +447,7 @@ def main():
     print(f"\nDone in {elapsed}s! Updated at {now}")
     print(f"  Followers: {len(current_followers)} | Following: {len(current_following)}")
     print(f"  Truxify — Forks: {len(current_forks)} | Stars: {len(current_stars)}")
-    print(f"  DSA_Studio — Forks: {len(current_forks_dsa)} | Stars: {len(current_stars_dsa)}")
+    print(f"  DSA_Studio — Forks: {len(current_forks_dsa)} | Stars: {stars_dsa_total}")
     print(f"  Total unfollowers: {len(unfollowers_history)} | Total unstars: {len(unstars_history)} | Total unforks: {len(unforks_history)}")
 
 

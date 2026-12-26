@@ -673,9 +673,22 @@ function norm(item, panelId) {
 
 /* ── FETCH ── */
 function fetchJSON(file) {
-  return fetch('./data/' + file + '?t=' + Date.now())
-    .then(function(r) { return r.ok ? r.json() : null; })
-    .catch(function() { return null; });
+  var localPath = './data/' + file + '?t=' + Date.now();
+  function readJSON(url) {
+    return fetch(url)
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .catch(function() { return null; });
+  }
+
+  // Scheduled data commits do not rebuild the GitHub Pages site.
+  if (location.hostname === 'kanishjebamathewm.github.io' &&
+      location.pathname.startsWith('/Github-Tracker/')) {
+    var dataRoot = 'https://raw.githubusercontent.com/KanishJebaMathewM/Github-Tracker/main/data/';
+    return readJSON(dataRoot + file).then(function(data) {
+      return data === null ? readJSON(localPath) : data;
+    });
+  }
+  return readJSON(localPath);
 }
 
 /* ── TIME ── */
@@ -948,7 +961,7 @@ function init() {
     var truxifyForksCnt  = (snap && snap.forks_count)       || forks.length       || 0;
     var truxifyStarsCnt  = (snap && snap.stars_count)       || starsArr.length    || 0;
     var dsaForksCnt      = (snap && snap.forks_dsa_count)   || forksDsa.length    || 0;
-    var dsaStarsCnt      = (snap && snap.stars_dsa_count)   || starsDsaArr.length || 0;
+    var dsaStarsCnt      = snap?.stars_dsa_count ?? starsDsaArr.length;
     var followersCnt     = (snap && snap.followers_count)   || followers.length   || 0;
     var followingCnt     = (snap && snap.following_count)   || following.length   || 0;
 
